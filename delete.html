@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çay 101 Hesap ve Veri Silme / Account and Data Deletion</title>
+<meta name="description" content="Çay 101 hesabını ve verilerini silme. How to delete your Çay 101 account and data.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1F2330;
+    background: #FFF4E8;
+    line-height: 1.65;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+  header {
+    border-bottom: 1px solid rgba(31,35,48,0.1);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    letter-spacing: -0.5px;
+  }
+  .lead {
+    color: #555E73;
+    font-size: 15px;
+    margin: 0;
+  }
+  .effective {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    background: #FFE4D6;
+    color: #1F2330;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 24px 0 8px;
+  }
+  p { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  a {
+    color: #E85A3C;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,90,60,0.3);
+    overflow-wrap: anywhere;
+  }
+  a:hover { border-bottom-color: #E85A3C; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(31,35,48,0.08);
+    vertical-align: top;
+  }
+  th {
+    background: rgba(31,35,48,0.04);
+    font-weight: 700;
+  }
+  .nav { margin-top: 12px; }
+  .lang-sep {
+    border: 0;
+    border-top: 1px solid rgba(31,35,48,0.1);
+    margin: 64px 0 40px;
+  }
+  .developer {
+    margin-top: 56px;
+    padding: 22px 24px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(31,35,48,0.06);
+  }
+  .developer h2 {
+    margin-top: 0;
+    font-size: 18px;
+  }
+  .developer ul { margin-bottom: 0; }
+  footer {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(31,35,48,0.1);
+    color: #8A93A8;
+    font-size: 13px;
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    main { padding: 32px 18px 72px; }
+    h1 { font-size: 30px; }
+    th, td { padding: 8px 6px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #12101A; color: #E8E2F4; }
+    h1, h2, h3 { color: #FFFFFF; }
+    .lead { color: #B0B7C8; }
+    .effective { background: rgba(255,200,150,0.15); color: #FFE4D6; }
+    th { background: rgba(255,255,255,0.04); }
+    th, td { border-bottom-color: rgba(255,255,255,0.06); }
+    a { color: #FF8A65; border-bottom-color: rgba(255,138,101,0.4); }
+    .lang-sep { border-top-color: rgba(255,255,255,0.08); }
+    .developer { background: #1B1828; }
+    footer { color: #8A93A8; border-top-color: rgba(255,255,255,0.08); }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Hesap ve veri silme</h1>
+    <p class="lead">Çay 101 &middot; geliştirici: Melih Özkaş &middot; iOS ve Android</p>
+    <span class="effective">Güncelleme: 18 Aralık 2026</span>
+    <p class="lead nav"><a href="#en">English version below</a> &middot; <a href="index.html">Gizlilik politikası</a> &middot; <a href="terms.html">Kullanım şartları</a></p>
+  </header>
+
+  <p>Bu sayfa, Çay 101 hesabını ve buna bağlı verileri nasıl sileceğini, silince neyin silinip neyin kaldığını anlatır.</p>
+
+  <h2 id="uygulamadan">1. Oyunun içinden sil</h2>
+  <p>Google ya da Apple hesabını bağladıysan:</p>
+  <ol>
+    <li>Çay 101'i aç.</li>
+    <li>Ana ekrandaki dişli simgesine dokunup <strong>Ayarlar</strong>'ı aç.</li>
+    <li><strong>Hesabı sil</strong>'e dokun.</li>
+    <li>"Hesabın silinsin mi?" sorusunda yeniden <strong>Hesabı sil</strong>'e dokun.</li>
+    <li>Google ya da Apple, güvenlik için girişini bir kez daha onaylamanı ister. Onaylayınca hesap hemen silinir.</li>
+  </ol>
+  <p>Silindikten sonra oyun sana yeni, boş bir misafir kimliği açar; oynamaya devam edebilirsin.</p>
+
+  <h2 id="misafir">2. Misafir olarak oynuyorsan</h2>
+  <p>Misafir kimliğinde ad, e-posta ya da telefon numarası yoktur. "Hesabı sil" düğmesi yalnız Google ya da Apple hesabı bağlıyken görünür. Misafir kimliğini de sunucudan silmek istersen:</p>
+  <ol>
+    <li>Ayarlar'dan Google ya da Apple ile giriş yap (aynı misafir kimliği hesabına bağlanır),</li>
+    <li>ardından yukarıdaki adımlarla <strong>Hesabı sil</strong>'e dokun.</li>
+  </ol>
+  <p>Bu yol, kullandığın Google ya da Apple hesabı daha önce Çay 101'e bağlanmadıysa misafir kimliğini siler. Hesap daha önce bağlandıysa oyun o eski hesaba geçer ve silinen o eski hesap olur; misafir kimliği adsız ve e-postasız olarak kalır.</p>
+  <p>Telefondaki verileri silmek için oyunu kaldır. Android'de ayrıca Ayarlar &rarr; Uygulamalar &rarr; Çay 101 &rarr; Depolama &rarr; Verileri temizle yolunu kullanabilirsin.</p>
+
+  <h2 id="eposta">3. E-postayla iste</h2>
+  <p>Oyunu açamıyorsan ya da oyunu sildiysen, <a href="mailto:melihozkass@gmail.com?subject=%C3%87ay%20101%20-%20hesap%20silme">melihozkass@gmail.com</a> adresine "Çay 101 &ndash; hesap silme" konusuyla yaz.</p>
+  <ul>
+    <li>Mümkünse bağladığın Google ya da Apple hesabının e-posta adresinden yaz.</li>
+    <li>Apple ile girişte e-postanı gizlediysen, Apple'ın bu oyun için verdiği adresi de yaz (iPhone'da Apple Hesabı ayarlarındaki "Apple ile giriş" bölümünde görünür).</li>
+    <li>Hesabın sana ait olduğundan emin olmak için ek bilgi isteyebiliriz. İsteğini yasal süre içinde yerine getirir ve sana haber veririz.</li>
+  </ul>
+
+  <h2 id="silinenler">4. Silinenler</h2>
+  <ul>
+    <li>Firebase Authentication'daki hesap kaydın: misafir kimliğin, bağlı Google ya da Apple hesabının e-posta adresi, adın, sağlayıcıdaki hesap kimliğin, Google'da profil resminin bağlantısı ve giriş zamanları. Bu kayıt silme anında silinir.</li>
+    <li>Oyunun içinden sildiysen ve hesap Apple'a bağlıysa, Apple'daki "Apple ile giriş" iznin de geri alınır. Bu izni Apple Hesabı ayarlarındaki "Apple ile giriş" bölümünden kendin de kaldırabilirsin.</li>
+  </ul>
+
+  <h2 id="kalanlar">5. Kalanlar ve neden</h2>
+  <ul>
+    <li><strong>Telefonundaki veriler</strong> (altın, temalar, ayarlar, takma ad, yarım kalan maç): hiçbir zaman sunucumuzda değildir; hesap silinince telefonda kalır. Silmek için oyunu kaldır ya da uygulama verilerini temizle. Altın (satın alınan dahil) ve altınla alınanlar bir kez silinince geri gelmez.</li>
+    <li><strong>Satın alma kayıtları:</strong> Apple ve Google, satın alma ve fatura kayıtlarını kendi kuralları ve yasal yükümlülükleri gereği saklar. RevenueCat'teki satın alma geçmişi anonim bir kimlikle durur ve Google ya da Apple hesabına bağlı değildir; satın almaların geri yüklenebilmesi için saklanır.</li>
+    <li><strong>Süren üyelik:</strong> Hesabı silmek "Reklamları Kaldır" üyeliğini iptal etmez. İptal için iPhone'da Ayarlar &rarr; [adın] &rarr; Abonelikler, Android'de Google Play Store &rarr; Ödemeler ve abonelikler &rarr; Abonelikler.</li>
+    <li><strong>Çökme, ölçüm ve reklam verileri</strong> (Firebase Crashlytics, Firebase Analytics, Google AdMob): adını ya da e-postanı içermez; çökme kayıtlarında yalnız silinen hesabın kimlik numarası bulunur. Google'ın saklama sürelerine göre kendiliğinden silinir.</li>
+    <li><strong>Online masalar:</strong> veritabanına yazılmaz; maç bitince ya da en geç birkaç saat içinde silinir. Sunucu, sorunları gidermek için standart erişim kayıtlarını (zaman, IP adresi) kısa süre tutabilir.</li>
+  </ul>
+
+  <h2 id="iletisim">6. İletişim</h2>
+  <p>Melih Özkaş &middot; E-posta: <a href="mailto:melihozkass@gmail.com">melihozkass@gmail.com</a></p>
+
+  <hr class="lang-sep">
+
+  <div lang="en">
+  <h1 id="en">Account and data deletion</h1>
+  <p class="lead">Çay 101 &middot; developer: Melih Özkaş &middot; iOS and Android</p>
+  <span class="effective">Updated: 18 December 2026</span>
+  <p class="lead nav"><a href="#uygulamadan">Türkçe metin yukarıda</a> &middot; <a href="index.html#en">Privacy policy</a> &middot; <a href="terms.html#en">Terms of use</a></p>
+
+  <p>This page explains how to delete your Çay 101 account and the data linked to it, and what is deleted and what is kept.</p>
+
+  <h2>1. Delete in the Game</h2>
+  <p>If you linked a Google or Apple account:</p>
+  <ol>
+    <li>Open Çay 101.</li>
+    <li>Tap the gear icon on the home screen to open <strong>Settings</strong>.</li>
+    <li>Tap <strong>Delete account</strong>.</li>
+    <li>When asked "Delete your account?", tap <strong>Delete account</strong> again.</li>
+    <li>Google or Apple asks you to confirm your sign-in once more for security. Once you confirm, the account is deleted immediately.</li>
+  </ol>
+  <p>After deletion the Game gives you a new, empty guest ID, and you can keep playing.</p>
+
+  <h2>2. If you play as a guest</h2>
+  <p>A guest ID holds no name, email or phone number. The "Delete account" button appears only when a Google or Apple account is linked. To delete your guest ID from the server as well:</p>
+  <ol>
+    <li>sign in with Google or Apple in Settings (your guest ID is linked to that account),</li>
+    <li>then tap <strong>Delete account</strong> following the steps above.</li>
+  </ol>
+  <p>This deletes the guest ID if the Google or Apple account you use was never linked to Çay 101 before. If it was, the Game switches to that earlier account and it is that account that gets deleted; the guest ID remains, with no name or email.</p>
+  <p>To delete the data on your phone, uninstall the Game. On Android you can also use Settings &rarr; Apps &rarr; Çay 101 &rarr; Storage &rarr; Clear data.</p>
+
+  <h2>3. Request by email</h2>
+  <p>If you cannot open the Game or have already uninstalled it, write to <a href="mailto:melihozkass@gmail.com?subject=%C3%87ay%20101%20-%20account%20deletion">melihozkass@gmail.com</a> with the subject "Çay 101 &ndash; account deletion".</p>
+  <ul>
+    <li>If possible, write from the email address of the Google or Apple account you linked.</li>
+    <li>If you hid your email with Sign in with Apple, include the address Apple created for this game (on iPhone it is listed under "Sign in with Apple" in your Apple Account settings).</li>
+    <li>We may ask for more information to make sure the account is yours. We will carry out your request within the legal time limit and let you know.</li>
+  </ul>
+
+  <h2>4. What is deleted</h2>
+  <ul>
+    <li>Your account record in Firebase Authentication: your guest ID, the email address, name and provider account ID of the linked Google or Apple account, on Google the link to your profile picture, and sign-in times. This record is deleted immediately.</li>
+    <li>If you delete in the Game and the account is linked to Apple, the Sign in with Apple permission is also revoked. You can also remove it yourself under "Sign in with Apple" in your Apple Account settings.</li>
+  </ul>
+
+  <h2>5. What is kept, and why</h2>
+  <ul>
+    <li><strong>Data on your phone</strong> (gold, themes, settings, nickname, unfinished match): never on our server; it stays on your phone after the account is deleted. To remove it, uninstall the Game or clear its data. Once deleted, gold (including purchased gold) and items bought with gold cannot be recovered.</li>
+    <li><strong>Purchase records:</strong> Apple and Google keep purchase and billing records under their own rules and legal obligations. The purchase history at RevenueCat sits under an anonymous ID that is not linked to your Google or Apple account; it is kept so that purchases can be restored.</li>
+    <li><strong>An active subscription:</strong> deleting your account does not cancel the "Remove Ads" subscription. To cancel: on iPhone, Settings &rarr; [your name] &rarr; Subscriptions; on Android, Google Play Store &rarr; Payments &amp; subscriptions &rarr; Subscriptions.</li>
+    <li><strong>Crash, analytics and ad data</strong> (Firebase Crashlytics, Firebase Analytics, Google AdMob): contains no name or email; crash reports carry only the ID number of the deleted account. It is deleted automatically according to Google's retention periods.</li>
+    <li><strong>Online tables:</strong> not written to a database; removed when the match ends or within a few hours at most. The server may keep standard access logs (time, IP address) for a short time to fix problems.</li>
+  </ul>
+
+  <h2>6. Contact</h2>
+  <p>Melih Özkaş &middot; Email: <a href="mailto:melihozkass@gmail.com">melihozkass@gmail.com</a></p>
+  </div>
+
+  <footer>
+    &copy; 2026 Melih Özkaş &middot; Çay 101 &middot; <a href="index.html">Gizlilik / Privacy</a> &middot; <a href="terms.html">Şartlar / Terms</a>
+  </footer>
+</main>
+</body>
+</html>
